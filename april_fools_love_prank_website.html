@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Click this</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #ffc0cb;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .container {
+        max-width: 600px;
+    }
+
+    h1 {
+        font-size: 24px;
+        color: #ff1493;
+        margin-bottom: 20px;
+    }
+
+    .buttons {
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 10px;
+        transition: all 0.2s ease;
+    }
+
+    #yesBtn {
+        background-color: #ff69b4;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: #ff4d6d;
+        color: white;
+        position: absolute;
+    }
+
+    .popup {
+        position: absolute;
+        font-size: 20px;
+        color: white;
+        background: rgba(0,0,0,0.6);
+        padding: 10px;
+        border-radius: 10px;
+        animation: fade 1s ease forwards;
+    }
+
+    @keyframes fade {
+        from { opacity: 1; }
+        to { opacity: 0; }
+    }
+
+    img {
+        position: absolute;
+        width: 120px;
+        pointer-events: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1 id="text">Click this</h1>
+    <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 💔</button>
+    </div>
+</div>
+
+<script>
+    const textEl = document.getElementById('text');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+
+    // Repeat text 10000x
+    textEl.innerText = "Can I hug you? ".repeat(200);
+
+    let yesScale = 1;
+
+    function randomPosition() {
+        const x = Math.random() * window.innerWidth;
+        const y = Math.random() * window.innerHeight;
+        return { x, y };
+    }
+
+    function spawnPopup(text) {
+        const popup = document.createElement('div');
+        popup.className = 'popup';
+        popup.innerText = text;
+
+        const pos = randomPosition();
+        popup.style.left = pos.x + 'px';
+        popup.style.top = pos.y + 'px';
+
+        document.body.appendChild(popup);
+
+        setTimeout(() => popup.remove(), 1000);
+    }
+
+    function spawnImage() {
+        const img = document.createElement('img');
+        img.src = "https://i.imgur.com/4AiXzf8.jpeg"; // crying pepe (you can change)
+
+        const pos = randomPosition();
+        img.style.left = pos.x + 'px';
+        img.style.top = pos.y + 'px';
+
+        document.body.appendChild(img);
+
+        setTimeout(() => img.remove(), 2000);
+    }
+
+    noBtn.addEventListener('mouseover', () => {
+        const pos = randomPosition();
+        noBtn.style.left = pos.x + 'px';
+        noBtn.style.top = pos.y + 'px';
+
+        spawnPopup("Please 😭");
+        spawnPopup("Hug mo na ako 😭");
+        spawnImage();
+
+        yesScale += 0.1;
+        yesBtn.style.transform = `scale(${yesScale})`;
+    });
+
+    yesBtn.addEventListener('click', () => {
+        yesScale += 0.3;
+        yesBtn.style.transform = `scale(${yesScale})`;
+
+        spawnPopup("Weee sure ka?? 😳💖");
+    });
+</script>
+
+</body>
+</html>
